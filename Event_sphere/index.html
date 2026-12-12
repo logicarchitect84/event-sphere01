@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EventSphere – Event Management System</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<style>
+:root{--navy:#0b1b3a;--blue:#2563eb;--pur:#7c3aed;--bg:#f5f7fb;--tx:#0f1b33;--mu:#5b6b8a;--bd:#e3e8f2;--ok:#059669;--er:#dc2626}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.bar{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:800;font-size:21px;background:none;border:0;color:#fff;cursor:pointer}.brand b{color:#a78bfa}
+nav{display:flex;gap:4px;flex:1}
+nav button,.chip{background:none;border:0;color:#cbd5f0;padding:8px 12px;border-radius:10px;cursor:pointer;transition:.2s}
+nav button:hover,nav button.on{background:#ffffff1f;color:#fff}
+.acct{margin-left:auto;display:flex;gap:6px;align-items:center}
+.burger{display:none}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px}
+.btn{background:linear-gradient(135deg,var(--blue),var(--pur));color:#fff;border:0;padding:10px 18px;border-radius:12px;font-weight:600;cursor:pointer;transition:.2s}
+.btn:hover{box-shadow:0 8px 20px #2563eb40}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn.alt{background:#fff;color:var(--blue);border:1px solid var(--bd)}
+.btn.bad{background:var(--er)}
+.hero{background:linear-gradient(135deg,var(--navy),#1e3a8a 60%,#5b21b6);color:#fff;padding:64px 20px;text-align:center}
+.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.15;max-width:760px;margin:0 auto 14px}
+.hero p{color:#cbd5f0;max-width:560px;margin:0 auto 24px}
+.sbox{display:flex;gap:8px;max-width:560px;margin:auto;background:#fff;padding:6px;border-radius:14px}
+.sbox input{flex:1;border:0;min-width:0}
+h2{margin:0 0 16px;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card,.panel,.stat{background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.card{transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #0b1b3a1a}
+.cimg{height:130px;position:relative;display:grid;place-items:center;font-size:44px}
+.badge{position:absolute;top:10px;left:10px;background:#ffffffe6;color:var(--navy);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.cbody{padding:16px}.cbody h3{margin-bottom:6px;font-size:17px}
+.meta{color:var(--mu);font-size:13.5px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.seats{font-size:13px;font-weight:700;color:var(--ok)}.seats.low{color:var(--er)}
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.cats button{background:#fff;border:1px solid var(--bd);padding:10px 16px;border-radius:99px;cursor:pointer;font-weight:600}
+.cats button:hover{border-color:var(--blue);color:var(--blue)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+input,select,textarea{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;background:#fff;width:100%;color:var(--tx)}
+.tools input{flex:2;min-width:200px}.tools select{flex:1;min-width:150px}
+label{display:block;font-weight:600;font-size:13.5px;margin:12px 0 4px}
+.err{color:var(--er);font-size:12.5px;min-height:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:24px}
+.stat{padding:18px}.stat b{display:block;font-size:30px;color:var(--navy)}.stat span{color:var(--mu);font-size:13px}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
+.panel{padding:20px}
+.bar2{height:10px;background:#e8edf8;border-radius:9px;overflow:hidden;margin:4px 0 14px}
+.bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--pur))}
+.donut{width:150px;height:150px;border-radius:50%;margin:14px auto;-webkit-mask:radial-gradient(circle,#0000 40%,#000 41%);mask:radial-gradient(circle,#0000 40%,#000 41%)}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:16px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{background:#f0f3fa;color:var(--mu);font-size:12.5px}
+.tag{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#dcfce7;color:#166534}.tag.x{background:#fee2e2;color:#991b1b}.tag.d{background:#e5e7eb;color:#374151}
+.empty{text-align:center;padding:48px 20px;background:#fff;border:2px dashed var(--bd);border-radius:16px;color:var(--mu)}.empty div{font-size:40px}
+#modal{position:fixed;inset:0;background:#0b1b3a99;display:none;place-items:center;z-index:50;padding:16px;overflow:auto}
+#modal.on{display:grid}
+.dlg{background:#fff;border-radius:20px;padding:24px;width:min(560px,100%);max-height:92vh;overflow:auto}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:60;display:grid;gap:8px}
+.toast{background:var(--navy);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 10px 30px #0004;border-left:5px solid var(--ok);max-width:320px}.toast.err{border-color:var(--er)}
+footer{background:var(--navy);color:#9fb0d6;text-align:center;padding:28px 20px;margin-top:40px}
+.tk{text-align:center;border:2px dashed var(--bd);border-radius:16px;padding:18px;margin:14px 0}
+.tid{font-family:ui-monospace,Consolas,monospace;font-weight:700;letter-spacing:2px;color:var(--navy)}
+@media(max-width:760px){.burger{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--navy);padding:10px}nav.open{display:flex}.two,.f2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar"><button class="brand" onclick="go('home')" aria-label="EventSphere home">Event<b>Sphere</b></button><nav id="nav" aria-label="Main"></nav><div class="acct" id="acct"></div><button class="chip burger" aria-label="Menu" onclick="$('#nav').classList.toggle('open')">☰</button></div></header>
+<main id="app"></main>
+<div id="modal" onclick="if(event.target===this)closeModal()"></div>
+<div id="toasts" aria-live="polite"></div>
+<script>
+/* ===== UTILITIES ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=n=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4+n*864e5).toISOString().slice(0,10);
+const today=()=>iso(0);
+const fmt=d=>new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const hash=s=>{let x=5381;for(const c of s)x=(x*33^c.charCodeAt(0))>>>0;return x.toString(36)};
+const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const CI={Hackathon:'🚀',Symposium:'🔬',Competition:'💻',Cultural:'🎭',Workshop:'🤖',Business:'💼'};
+const COL=['#2563eb','#7c3aed','#0ea5e9','#14b8a6','#f59e0b','#ec4899','#64748b'];
+
+/* ===== DATA LAYER: localStorage with graceful fallback ===== */
+function seed(){
+ const T=[
+ ['National Hackathon 2027','Hackathon','Innovation Lab, Block A','CodeCraft Club',120,'A 36-hour national hackathon where teams build solutions for real campus and civic problems. Industry mentors, prizes worth ₹1,00,000 and meals included.',12,'09:00'],
+ ['TechNova Technical Symposium','Symposium','Main Auditorium','Dept. of Computer Science',250,'Paper presentations, project expos and keynote talks from engineers at leading product companies.',25,'10:00'],
+ ['CodeSprint Coding Competition','Competition','Computer Centre, Lab 3','ACM Student Chapter',80,'Three rounds of algorithmic problem solving on a live leaderboard. Open to all branches; solo participation.',18,'11:00'],
+ ['Rang Tarang Cultural Fest','Cultural','Open Air Theatre','Student Council',500,'Music, dance, drama and food stalls across two days, with inter-college contests and a grand finale night.',40,'16:00'],
+ ['AI & Machine Learning Workshop','Workshop','Seminar Hall 2','AI Research Cell',10,'A small-batch, hands-on workshop on training, evaluating and deploying models with Python. Bring a laptop; certificates provided.',33,'10:30'],
+ ['Entrepreneurship Summit','Business','Convention Centre','E-Cell',150,'Founders and investors share lessons on building startups, followed by a live pitch competition for student ventures.',52,'09:30']];
+ const N=['Aarav Sharma','Diya Patel','Rohan Verma','Ananya Singh','Karan Mehta','Priya Nair','Vikram Rao','Sneha Joshi','Ishaan Gupta','Meera Iyer'];
+ const C=['City Engineering College','Central Institute of Technology','Sunrise College of Arts & Science','Greenfield University'];
+ const events=T.map((t,i)=>({id:i+1,title:t[0],cat:t[1],venue:t[2],org:t[3],cap:t[4],desc:t[5],date:iso(t[6]),time:t[7],img:'',pub:true}));
+ const regs=[];
+ [9,7,8,6,10,4].forEach((k,i)=>{for(let j=0;j<k;j++){const em=N[j].split(' ')[0].toLowerCase()+(i+1)+'@college.edu';regs.push({id:'ES-'+(46656+i*10+j).toString(36).toUpperCase(),eid:i+1,name:N[j],email:em,uid:em,phone:'98765'+String(10000+i*37+j*11).slice(-5),college:C[(i+j)%4],status:'Confirmed',ts:Date.now()-(j+1)*864e5})}});
+ regs.push({id:'ES-DEMO01',eid:1,name:'Demo Participant',email:'participant@eventsphere.demo',uid:'participant@eventsphere.demo',phone:'9876543210',college:C[0],status:'Confirmed',ts:Date.now()-36e5});
+ return{events,regs,notes:[],unread:0,me:null,users:[
+  {name:'Demo Participant',email:'participant@eventsphere.demo',pw:hash('demo123'),role:'participant'},
+  {name:'Demo Admin',email:'admin@eventsphere.demo',pw:hash('admin123'),role:'admin'}]};
+}
+const KEY='eventsphere_v1';
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.events)&&Array.isArray(v.regs)&&Array.isArray(v.users))return v}catch(e){}return seed()}
+let DB=load(),S={v:'home'},CB=null,NEXT=null,warned=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){if(!warned){warned=true;toast('Browser storage unavailable – data will reset on refresh','err')}}}
+const getEv=id=>DB.events.find(e=>e.id===id);
+const taken=id=>DB.regs.filter(r=>r.eid===id&&r.status==='Confirmed').length;
+const left=e=>Math.max(0,e.cap-taken(e.id));
+const pub=()=>DB.events.filter(e=>e.pub);
+const byDate=(a,b)=>a.date.localeCompare(b.date);
+const cats=all=>[...new Set((all?DB.events:pub()).map(e=>e.cat))];
+const tid=()=>{let t;do t='ES-'+Math.random().toString(36).slice(2,8).toUpperCase();while(DB.regs.some(r=>r.id===t));return t};
+const isAdmin=()=>!!DB.me&&DB.me.role==='admin';
+
+/* ===== UI HELPERS ===== */
+function toast(m,t){const d=document.createElement('div');d.className='toast '+(t||'');d.textContent=m;$('#toasts').append(d);setTimeout(()=>d.remove(),3800)}
+function notify(m,t){DB.notes.unshift({m,ts:Date.now()});DB.notes.length=Math.min(DB.notes.length,25);DB.unread=(DB.unread||0)+1;save();toast(m,t)}
+function modal(h){$('#modal').innerHTML=`<div class="dlg" role="dialog" aria-modal="true">${h}</div>`;$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on');$('#modal').innerHTML=''}
+function ask(m,fn){CB=fn;modal(`<h2>Please confirm</h2><p>${esc(m)}</p><div class="row"><button type="button" class="btn alt" onclick="closeModal()">Keep it</button><button type="button" class="btn bad" onclick="closeModal();CB()">Yes, continue</button></div>`)}
+const empty=(i,t,x,b,o)=>`<div class="empty"><div>${i}</div><h3>${t}</h3><p>${x}</p>${b?`<br><button class="btn" onclick="${o}">${b}</button>`:''}</div>`;
+const fld=(id,l,v='',t='text',x='')=>`<div><label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v)}" ${x}><div class="err" id="e-${id}"></div></div>`;
+const bad=(id,m)=>{$('#e-'+id).textContent=m;return false};
+const clearErr=()=>document.querySelectorAll('.err').forEach(x=>x.textContent='');
+const foot=()=>`<footer><b style="color:#fff">EventSphere</b> · Smart event management for colleges · © ${new Date().getFullYear()}</footer>`;
+const hue=e=>(e.id*47)%360;
+const bg=e=>`background:${e.img?`linear-gradient(#0b1b3a55,#0b1b3a55),url('${esc(e.img)}') center/cover,`:''}linear-gradient(135deg,hsl(${220+hue(e)%40} 70% 30%),hsl(${255+hue(e)%50} 65% 48%))`;
+const stTag=r=>`<span class="tag ${r.status==='Confirmed'?'':'x'}">${r.status}</span>`;
+const card=e=>{const l=left(e);return `<article class="card"><div class="cimg" style="${bg(e)}"><span class="badge">${esc(e.cat)}</span>${e.img?'':CI[e.cat]||'🎟️'}</div><div class="cbody"><h3>${esc(e.title)}</h3><p class="meta">📅 ${fmt(e.date)} · ${esc(e.time)}</p><p class="meta">📍 ${esc(e.venue)}</p><div class="row"><span class="seats ${l<10?'low':''}">${l?l+' seats left':'Sold out'}</span><button class="btn sm" onclick="go('detail',${e.id})">View details</button></div></div></article>`};
+
+/* ===== NAVIGATION ===== */
+function go(v,id,x){x=x||{};S={v,id,q:x.q||'',cat:x.cat||'All',sort:'asc',eid:0,su:false};render();scrollTo(0,0)}
+function render(){
+ if(S.v.startsWith('a-')&&!isAdmin()){NEXT={v:S.v};S.v='login';toast('Admin demo login required','err')}
+ else if((S.v==='my'||S.v==='reg')&&!DB.me){NEXT={v:S.v,id:S.id};S.v='login'}
+ $('#nav').classList.remove('open');chrome();$('#app').innerHTML=V[S.v]();
+}
+function chrome(){
+ const me=DB.me,L=isAdmin()?[['a-dash','Dashboard'],['a-events','Events'],['a-people','Participants'],['a-regs','Registrations'],['home','Public site']]:[['home','Home'],['explore','Explore'],['my','My Registrations']];
+ $('#nav').innerHTML=L.map(([v,t])=>`<button class="${S.v===v?'on':''}" onclick="go('${v}')">${t}</button>`).join('');
+ $('#acct').innerHTML=`<button class="chip" aria-label="Notifications (${DB.unread||0} new)" onclick="showNotes()">🔔${DB.unread?' <b>'+DB.unread+'</b>':''}</button>`+(me?`<span class="chip">${esc(me.name.split(' ')[0])} · ${me.role}</span><button class="btn sm alt" onclick="logout()">Logout</button>`:`<button class="btn sm" onclick="go('login')">Login</button>`);
+}
+function showNotes(){DB.unread=0;save();modal(`<h2>🔔 Notifications</h2>${DB.notes.length?DB.notes.map(n=>`<p style="padding:10px 0;border-bottom:1px solid var(--bd)">${esc(n.m)}<br><span class="meta">${new Date(n.ts).toLocaleString()}</span></p>`).join(''):empty('🔕','All quiet','Registration and event updates appear here.')}<br><button type="button" class="btn alt" onclick="closeModal()">Close</button>`);chrome()}
+
+/* ===== DEMO AUTH — localStorage only. NOT secure: real authentication and protected admin access REQUIRE a backend. ===== */
+function setMe(u){DB.me={name:u.name,email:u.email,role:u.role};notify(`Welcome, ${u.name.split(' ')[0]}! Signed in as ${u.role} (demo).`);const n=NEXT;NEXT=null;go(isAdmin()?(n&&n.v.startsWith('a-')?n.v:'a-dash'):(n&&!n.v.startsWith('a-')?n.v:'home'),n&&n.id)}
+function demo(role){setMe(DB.users.find(u=>u.role===role&&u.email.endsWith('@eventsphere.demo')))}
+function doAuth(x){x.preventDefault();clearErr();const em=$('#ae').value.trim().toLowerCase(),pw=$('#ap').value;let ok=true;
+ if(!EMAIL.test(em))ok=bad('ae','Enter a valid email address');
+ if(pw.length<6)ok=bad('ap','Password must be at least 6 characters');
+ if(S.su){const n=$('#an').value.trim();if(n.length<2)ok=bad('an','Enter your name');if(!ok)return;if(DB.users.some(u=>u.email===em))return bad('ae','An account with this email already exists');const u={name:n,email:em,pw:hash(pw),role:'participant'};DB.users.push(u);return setMe(u)}
+ if(!ok)return;const u=DB.users.find(u=>u.email===em&&u.pw===hash(pw));if(!u)return bad('ap','Incorrect email or password');setMe(u)}
+function logout(){DB.me=null;save();go('home');toast('You have been logged out')}
+
+/* ===== PARTICIPANT ACTIONS ===== */
+function doReg(x){x.preventDefault();clearErr();
+ const n=$('#n').value.trim(),em=$('#em').value.trim().toLowerCase(),ph=$('#ph').value.replace(/[\s-]/g,''),co=$('#co').value.trim(),id=+$('#ev').value,e=getEv(id);let ok=true;
+ if(n.length<2)ok=bad('n','Enter your full name');
+ if(!EMAIL.test(em))ok=bad('em','Enter a valid email address');
+ if(!/^\+?\d{10,13}$/.test(ph))ok=bad('ph','Enter a valid phone number (10–13 digits)');
+ if(co.length<2)ok=bad('co','Enter your college name');
+ if(!e||!e.pub)ok=bad('ev','Select an available event');
+ if(!ok)return;
+ if(DB.regs.some(r=>r.eid===id&&r.email===em&&r.status==='Confirmed'))return bad('ev','This email is already registered for this event');
+ if(left(e)<1)return bad('ev','Sorry, this event is full');
+ const r={id:tid(),eid:id,name:n,email:em,uid:DB.me.email,phone:ph,college:co,status:'Confirmed',ts:Date.now()};DB.regs.push(r);
+ notify(`Registration confirmed for ${e.title}. Ticket ${r.id}`);go('my');ticketModal(r.id)}
+function ticketModal(id){const r=DB.regs.find(x=>x.id===id),e=r&&getEv(r.eid);if(!e)return;
+ modal(`<h2>🎟️ Your ticket</h2><div class="tk"><b>${esc(e.title)}</b><p class="meta">${fmt(e.date)} · ${esc(e.time)} · ${esc(e.venue)}</p><div id="qr" style="display:grid;place-items:center;margin:14px auto;min-height:150px"></div><div class="tid" style="font-size:20px">${r.id}</div><p class="meta">${esc(r.name)} · ${esc(r.college)}</p></div><button type="button" class="btn alt" onclick="closeModal()">Close</button>`);
+ try{new QRCode($('#qr'),{text:`EventSphere|${r.id}|${e.title}|${r.email}`,width:150,height:150})}catch(x){$('#qr').innerHTML='<p class="meta">QR library not loaded (offline). Show this ticket ID at entry.</p>'}}
+function cancelReg(id){ask('Cancel this registration? The seat will be released for others.',()=>{const r=DB.regs.find(x=>x.id===id);r.status='Cancelled';notify(`Registration ${id} cancelled`);render()})}
+
+/* ===== ADMIN ACTIONS ===== */
+function evForm(id){const e=id?getEv(id):{title:'',cat:'',date:iso(14),time:'10:00',venue:'',org:'',cap:100,img:'',desc:'',pub:true};
+ modal(`<h2>${id?'Edit':'Create'} event</h2><form onsubmit="saveEv(event,${id||0})" novalidate><div class="f2">${fld('t','Title',e.title)}${fld('c','Category',e.cat,'text','list="cl"')}${fld('d','Date',e.date,'date')}${fld('tm','Time',e.time,'time')}${fld('v','Venue',e.venue)}${fld('o','Organiser',e.org)}${fld('cp','Capacity',e.cap,'number','min="1"')}${fld('im','Image URL (optional)',e.img,'url')}</div><datalist id="cl">${cats(1).map(c=>`<option>${esc(c)}`).join('')}</datalist><label for="ds">Description</label><textarea id="ds" rows="4">${esc(e.desc)}</textarea><div class="err" id="e-ds"></div><label><input type="checkbox" id="pb" style="width:auto" ${e.pub?'checked':''}> Published (visible to participants)</label><div class="row"><button type="button" class="btn alt" onclick="closeModal()">Cancel</button><button class="btn">Save event</button></div></form>`)}
+function saveEv(x,id){x.preventDefault();clearErr();const g=i=>$('#'+i).value.trim(),old=id&&getEv(id);
+ const o={title:g('t'),cat:g('c'),date:g('d'),time:g('tm'),venue:g('v'),org:g('o')||'Organising Committee',cap:parseInt(g('cp'),10),img:g('im'),desc:g('ds'),pub:$('#pb').checked};let ok=true;
+ if(o.title.length<3)ok=bad('t','Title needs at least 3 characters');
+ if(!o.cat)ok=bad('c','Category is required');
+ if(!o.date)ok=bad('d','Pick a date');
+ if(!o.time)ok=bad('tm','Pick a time');
+ if(!o.venue)ok=bad('v','Venue is required');
+ if(!(o.cap>=1))ok=bad('cp','Capacity must be at least 1');else if(old&&o.cap<taken(id))ok=bad('cp',`${taken(id)} seats are already taken`);
+ if(o.img&&!/^(https?:\/\/|data:image\/)[^\s'")]+$/i.test(o.img))ok=bad('im','Use a valid http(s) image link');
+ if(o.desc.length<10)ok=bad('ds','Add a short description (10+ characters)');
+ if(!ok)return;
+ if(old)Object.assign(old,o);else DB.events.push({id:Math.max(0,...DB.events.map(e=>e.id))+1,...o});
+ closeModal();notify(`Event "${o.title}" ${old?'updated':'created'}`);render()}
+function togglePub(id){const e=getEv(id);e.pub=!e.pub;notify(`"${e.title}" ${e.pub?'published':'unpublished'}`);render()}
+function delEv(id){const e=getEv(id);ask(`Delete "${e.title}" and its ${DB.regs.filter(r=>r.eid===id).length} registration(s)? This cannot be undone.`,()=>{DB.events=DB.events.filter(v=>v.id!==id);DB.regs=DB.regs.filter(r=>r.eid!==id);notify(`Event "${e.title}" deleted`);render()})}
+const people=()=>{const q=(S.q||'').toLowerCase();return DB.regs.filter(r=>(!S.eid||r.eid===S.eid)&&[r.name,r.email,r.phone,r.college,r.id].join(' ').toLowerCase().includes(q))};
+const peopleRows=()=>{const L=people();return L.length?L.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.email)}</td><td>${esc(r.phone)}</td><td>${esc(r.college)}</td><td>${esc((getEv(r.eid)||{}).title)}</td><td>${stTag(r)}</td><td><button class="btn sm alt" onclick="viewP('${r.id}')">View</button></td></tr>`).join(''):'<tr><td colspan="7">No participants match your filters.</td></tr>'};
+function viewP(id){const r=DB.regs.find(x=>x.id===id);if(!r)return;modal(`<h2>${esc(r.name)}</h2><p class="meta">Ticket ${r.id} · ${stTag(r)}</p><p>📧 ${esc(r.email)}</p><p>📞 ${esc(r.phone)}</p><p>🏫 ${esc(r.college)}</p><p>🎟️ ${esc((getEv(r.eid)||{}).title)}</p><p class="meta">Registered ${new Date(r.ts).toLocaleString()}</p><br><button type="button" class="btn alt" onclick="closeModal()">Close</button>`)}
+function exportCSV(){const L=people();if(!L.length)return toast('No participants to export','err');
+ const q=v=>`"${String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')}"`;
+ const rows=[['Ticket','Name','Email','Phone','College','Event','Status','Registered on'],...L.map(r=>[r.id,r.name,r.email,r.phone,r.college,(getEv(r.eid)||{}).title,r.status,new Date(r.ts).toLocaleString()])];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='eventsphere-participants.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast(`Exported ${L.length} participant(s) to CSV`)}
+const gridHTML=()=>{const q=S.q.toLowerCase();const l=pub().filter(e=>(S.cat==='All'||e.cat===S.cat)&&[e.title,e.cat,e.venue].join(' ').toLowerCase().includes(q));
+ l.sort(S.sort==='seats'?(a,b)=>left(b)-left(a):S.sort==='desc'?(a,b)=>byDate(b,a):byDate);
+ return l.length?`<div class="grid">${l.map(card).join('')}</div>`:empty('🔍','No events found','Try a different search or category.')};
+function grid(){$('#grid').innerHTML=gridHTML()}
+
+/* ===== VIEWS ===== */
+const V={
+home(){const up=pub().filter(e=>e.date>=today()).sort(byDate).slice(0,3);
+ return `<section class="hero"><h1>Find, register and run campus events in one place</h1><p>Hackathons, workshops, fests and summits with live seat counts and instant QR tickets.</p><form class="sbox" onsubmit="event.preventDefault();go('explore',0,{q:$('#hq').value})"><input id="hq" aria-label="Search events" placeholder="Search by event, category or venue"><button class="btn">Search events</button></form></section><div class="wrap"><h2>Browse categories</h2><div class="cats">${cats().map(c=>`<button data-c="${esc(c)}" onclick="go('explore',0,{cat:this.dataset.c})">${CI[c]||'🎟️'} ${esc(c)}</button>`).join('')}</div><h2>Featured upcoming events</h2>${up.length?`<div class="grid">${up.map(card).join('')}</div>`:empty('📭','No upcoming events','New events will appear here once organisers publish them.')}</div>`+foot()},
+explore(){return `<div class="wrap"><h2>Explore events</h2><div class="tools"><input type="search" aria-label="Search events" placeholder="Search by name, category or venue" value="${esc(S.q)}" oninput="S.q=this.value;grid()"><select aria-label="Category" onchange="S.cat=this.value;grid()">${['All',...cats()].map(c=>`<option ${c===S.cat?'selected':''}>${esc(c)}</option>`).join('')}</select><select aria-label="Sort events" onchange="S.sort=this.value;grid()"><option value="asc">Date: soonest first</option><option value="desc">Date: latest first</option><option value="seats">Most seats left</option></select></div><div id="grid">${gridHTML()}</div></div>`+foot()},
+detail(){const e=getEv(S.id);
+ if(!e||(!e.pub&&!isAdmin()))return `<div class="wrap">${empty('❓','Event not found','It may have been removed or unpublished.','Browse events',"go('explore')")}</div>`+foot();
+ const t=taken(e.id),l=left(e),p=Math.round(t/e.cap*100),past=e.date<today(),have=DB.me&&DB.regs.some(r=>r.eid===e.id&&r.uid===DB.me.email&&r.status==='Confirmed');
+ return `<div class="hero" style="${bg(e)};text-align:left;padding:48px max(20px,calc((100% - 1180px)/2 + 20px))"><span class="badge" style="position:static">${esc(e.cat)}</span><h1 style="margin:12px 0 0">${esc(e.title)}</h1></div><div class="wrap two"><div class="panel"><h2>About this event</h2><p style="white-space:pre-line">${esc(e.desc)}</p><h3 style="margin:18px 0 6px">Details</h3><p class="meta">📅 ${fmt(e.date)} at ${esc(e.time)}</p><p class="meta">📍 ${esc(e.venue)}</p><p class="meta">🏛️ Organiser: ${esc(e.org)}</p></div><aside class="panel"><h3>Registration</h3><p class="meta">Total capacity: <b>${e.cap}</b></p><div class="bar2"><i style="width:${p}%"></i></div><p class="seats ${l<10?'low':''}">${l} of ${e.cap} seats available</p><br><button class="btn" style="width:100%" ${l<1||past||have?'disabled':''} onclick="go('reg',${e.id})">${have?'✓ You are registered':past?'Event ended':l<1?'Sold out':'Register now'}</button></aside></div>`+foot()},
+reg(){if(isAdmin())return `<div class="wrap">${empty('🛡️','You are logged in as admin','Log in with a participant account to register for events.','Open dashboard',"go('a-dash')")}</div>`;
+ const o=pub().filter(e=>e.date>=today()).sort(byDate),m=DB.me;
+ return `<div class="wrap"><div class="panel" style="max-width:640px;margin:auto"><h2>Event registration</h2>${o.length?`<form onsubmit="doReg(event)" novalidate><div class="f2">${fld('n','Full name',m.name)}${fld('em','Email address',m.email,'email')}${fld('ph','Phone number','','tel')}${fld('co','College name')}</div><label for="ev">Event</label><select id="ev">${o.map(e=>`<option value="${e.id}" ${e.id===S.id?'selected':''} ${left(e)<1?'disabled':''}>${esc(e.title)} — ${left(e)} seats left</option>`).join('')}</select><div class="err" id="e-ev"></div><br><button class="btn" style="width:100%">Confirm registration</button></form>`:empty('📭','No open events','No events are open for registration right now.')}</div></div>`+foot()},
+my(){const rs=DB.regs.filter(r=>r.uid===DB.me.email).sort((a,b)=>b.ts-a.ts);
+ return `<div class="wrap"><h2>My registrations</h2>${rs.length?`<div class="grid">${rs.map(r=>{const e=getEv(r.eid)||{title:'(Event removed)',date:today(),time:'',venue:''},on=r.status==='Confirmed';return `<article class="card"><div class="cbody"><div class="row" style="margin:0 0 8px">${stTag(r)}<span class="tid" style="font-size:14px">${r.id}</span></div><h3>${esc(e.title)}</h3><p class="meta">📅 ${fmt(e.date)} · ${esc(e.time)}</p><p class="meta">📍 ${esc(e.venue)}</p><div class="row"><button class="btn sm" ${on?'':'disabled'} onclick="ticketModal('${r.id}')">View ticket</button><button class="btn sm alt" ${on?'':'disabled'} onclick="cancelReg('${r.id}')">Cancel</button></div></div></article>`}).join('')}</div>`:empty('🎫','No registrations yet','Register for an event to get your QR ticket.','Explore events',"go('explore')")}</div>`+foot()},
+login(){const su=S.su;
+ return `<div class="wrap"><div class="panel" style="max-width:440px;margin:auto"><h2>${su?'Create participant account':'Log in to EventSphere'}</h2><p class="meta" style="margin-bottom:8px">⚠ Demo authentication only. Accounts live in this browser's localStorage and are not secure. Real login and protected admin access need a backend.</p><form onsubmit="doAuth(event)" novalidate>${su?fld('an','Full name','','text','autocomplete="name"'):''}${fld('ae','Email address','','email','autocomplete="email"')}${fld('ap','Password','','password','autocomplete="current-password"')}<br><button class="btn" style="width:100%">${su?'Create account':'Log in'}</button></form><div class="row" style="justify-content:center"><button type="button" class="btn sm alt" onclick="S.su=!S.su;render()">${su?'Have an account? Log in':'New here? Create an account'}</button></div><hr style="border:0;border-top:1px solid var(--bd);margin:16px 0"><div class="row" style="margin:0"><button type="button" class="btn alt" onclick="demo('participant')">Participant demo login</button><button type="button" class="btn alt" onclick="demo('admin')">Admin demo login</button></div></div></div>`+foot()},
+'a-dash'(){const cf=DB.regs.filter(r=>r.status==='Confirmed'),by={};cf.forEach(r=>{const c=(getEv(r.eid)||{}).cat||'Other';by[c]=(by[c]||0)+1});let a=0;
+ const seg=cf.length?Object.keys(by).map((c,i)=>{const s=a;a+=by[c]/cf.length*100;return `${COL[i%7]} ${s}% ${a}%`}).join(','):'#e8edf8 0 100%';
+ const st=[['Total events',DB.events.length],['Participants',new Set(cf.map(r=>r.email)).size],['Registrations',cf.length],['Upcoming events',DB.events.filter(e=>e.date>=today()).length],['Cancelled',DB.regs.length-cf.length]];
+ return `<div class="wrap"><h2>Dashboard overview</h2><div class="stats">${st.map(s=>`<div class="stat"><b>${s[1]}</b><span>${s[0]}</span></div>`).join('')}</div><div class="two"><div class="panel"><h3 style="margin-bottom:12px">Registrations by event</h3>${DB.events.map(e=>{const t=taken(e.id),p=Math.round(t/e.cap*100);return `<div class="row" style="margin:0"><span>${esc(e.title)}</span><b>${t}/${e.cap} · ${p}%</b></div><div class="bar2"><i style="width:${p}%"></i></div>`}).join('')||empty('📊','No data yet','Create an event to see analytics.')}</div><div class="panel"><h3>Registrations by category</h3><div class="donut" style="background:conic-gradient(${seg})"></div>${Object.keys(by).map((c,i)=>`<p class="meta"><span style="color:${COL[i%7]}">●</span> ${esc(c)}: ${by[c]}</p>`).join('')}</div></div></div>`},
+'a-events'(){return `<div class="wrap"><div class="row" style="margin:0 0 16px"><h2 style="margin:0">Event management</h2><button class="btn" onclick="evForm()">+ Create event</button></div>${DB.events.length?`<div class="tw"><table><thead><tr><th>Event</th><th>Date</th><th>Seats</th><th>Status</th><th>Actions</th></tr></thead><tbody>${[...DB.events].sort(byDate).map(e=>`<tr><td>${CI[e.cat]||'🎟️'} ${esc(e.title)}</td><td>${fmt(e.date)}</td><td>${left(e)} left / ${e.cap}</td><td><span class="tag ${e.pub?'':'d'}">${e.pub?'Published':'Draft'}</span></td><td><button class="btn sm alt" onclick="evForm(${e.id})">Edit</button> <button class="btn sm alt" onclick="togglePub(${e.id})">${e.pub?'Unpublish':'Publish'}</button> <button class="btn sm bad" onclick="delEv(${e.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`:empty('📅','No events yet','Create your first event to start taking registrations.','Create event','evForm()')}</div>`},
+'a-people'(){return `<div class="wrap"><div class="row" style="margin:0 0 16px"><h2 style="margin:0">Participants</h2><button class="btn" onclick="exportCSV()">⬇ Export CSV</button></div><div class="tools"><input type="search" aria-label="Search participants" placeholder="Search name, email, phone, college or ticket" value="${esc(S.q)}" oninput="S.q=this.value;$('#pt').innerHTML=peopleRows()"><select aria-label="Filter by event" onchange="S.eid=+this.value;$('#pt').innerHTML=peopleRows()"><option value="0">All events</option>${DB.events.map(e=>`<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select></div><div class="tw"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>College</th><th>Event</th><th>Status</th><th></th></tr></thead><tbody id="pt">${peopleRows()}</tbody></table></div></div>`},
+'a-regs'(){const R=[...DB.regs].sort((a,b)=>b.ts-a.ts);
+ return `<div class="wrap"><h2>Registration management</h2>${R.length?`<div class="tw"><table><thead><tr><th>Ticket</th><th>Participant</th><th>Event</th><th>Registered</th><th>Seats left</th><th>Status</th><th></th></tr></thead><tbody>${R.map(r=>{const e=getEv(r.eid)||{cap:0,id:0};return `<tr><td class="tid">${r.id}</td><td>${esc(r.name)}</td><td>${esc(e.title)}</td><td>${new Date(r.ts).toLocaleDateString('en-IN')}</td><td>${left(e)} / ${e.cap}</td><td>${stTag(r)}</td><td>${r.status==='Confirmed'?`<button class="btn sm bad" onclick="cancelReg('${r.id}')">Cancel</button>`:''}</td></tr>`}).join('')}</tbody></table></div>`:empty('📋','No registrations yet','Registrations appear here as participants sign up.')}</div>`}
+};
+
+/* ===== INIT ===== */
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+render();
+</script>
+</body>
+</html>
